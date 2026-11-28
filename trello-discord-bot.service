@@ -1,0 +1,18 @@
+[Unit]
+Description=Trello <-> Discord ticket sync bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ticketbot
+WorkingDirectory=/opt/trello-discord-bot
+EnvironmentFile=/opt/trello-discord-bot/.env
+ExecStart=/usr/bin/env node dist/index.js
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/trello-discord-bot/data
+
+[Install]
+WantedBy=multi-user.target
