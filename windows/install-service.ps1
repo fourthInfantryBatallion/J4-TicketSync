@@ -22,7 +22,7 @@ else {
 
 # Only SYSTEM/Administrators and the service user can read the folder (it contains .env).
 icacls $d /inheritance:r /grant:r 'SYSTEM:(OI)(CI)F' 'Administrators:(OI)(CI)F' "${u}:(OI)(CI)RX" | Out-Null
-icacls "$d\data" "$d\logs" /grant "${u}:(OI)(CI)M" | Out-Null
+foreach ($sub in 'data', 'logs') { icacls "$d\$sub" /grant "${u}:(OI)(CI)M" | Out-Null }
 
 $a = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument "/c `"`"$node`" --env-file=.env dist\index.js >> logs\bot.log 2>&1`"" -WorkingDirectory $d
 $t = New-ScheduledTaskTrigger -AtStartup
